@@ -1,0 +1,26 @@
+Question 1: Pourquoi est-il dangereux de laisser une requête SQL dans la vue (UI) ?
+
+REPONSE 1: Il est dangereux de laisser une requête SQL dans la vue
+car cela crée un couplage direct entre l'interface utilisateur et la base de données. 
+Cela complique la maintenance et peut augmenter les risques d'injection SQL lorsque les requêtes sont mal construites 
+dans le projet de départ la méthode AfficherAlertes() de Program.cs contenait directement une chaîne de connexion et une requête SQL 
+J'ai déplacé cette requête dans StockDAL.cs afin de respecter l'architecture trois-tiers et de mieux séparer les responsabilités.
+
+Question 2 : Si on remplace SQL Express par MongoDB, quelle couche sera la seule à être modifiée ?
+
+REPONSE2: Si SQL Express est remplacé par MongoDB seule la couche DAL devrait être modifiée
+car elle est responsable de la communication avec la base de données les méthodes publiques de la DAL 
+doivent rester compatibles avec celles utilisées par la BLL ainsi la BLL et l'interface utilisateur n'ont pas
+besoin de connaître les détails du changement de base de données. Dans mon architecture 
+l'UI communique avec la BLL et ne devrait pas accéder directement à la DAL
+Il faut donc éviter toute référence directe à la DAL dans le projet UI
+
+Question 3
+Lors de la migration de ProduitDAL.GetAll() vers Entity Framework, 
+qu'est-ce qui a changé et qu'est-ce qui n'a pas changé dans la BLL et la vue ?
+
+REPONSE 3: Lors de la migration vers Entity Framework la méthode GetAll() de ProduitDAL.cs a été modifiée pour 
+utiliser Entity Framework au lieu d ADO.NET j'ai également ajouté la classe StockContext.cs 
+pour configurer la connexion et le mappage de la table Produits cependant la signature de GetAll() est restée 
+identique ainsi que les appels effectués dans ProduitBLL et Program.cs. Cela démontre que l'architecture
+trois-tiers permet de modifier la technologie d'accès aux données sans devoir modifier les couches supérieures.

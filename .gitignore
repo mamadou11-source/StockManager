@@ -1,0 +1,12 @@
+# Fichiers temporaires Visual Studio
+.vs/
+**/.vs/
+
+# Fichiers de compilation
+bin/
+obj/
+
+# Fichiers temporaires
+*.user
+*.suo
+*.cache
